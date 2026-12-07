@@ -8,9 +8,9 @@ use std::time::Duration;
 
 mod support;
 
-use acp_light_client::{AcpLightClient, ObjectRegistration};
 use commonware_codec::Encode as _;
 use vera_harness::cluster::{ConsensusPreset, GenesisBuilder, KeySet, TestCluster};
+use vera_light_client::{AcpLightClient, ObjectRegistration};
 use vera_support::{VeraAccount, ADMIN_KEY};
 
 const POLICY_YAML: &str = "\
@@ -224,10 +224,10 @@ async fn vera_acp_light_client() {
 
     // Step 11. Evaluate permissions from the node's evidence
     eprintln!("[vera-lc] Step 11: Verifying permissions from certified evidence...");
-    let access = |actor: &str, permission: &str| acp_light_client::AccessRequest {
-        actor: acp_light_client::Actor(actor.parse().expect("actor DID")),
-        operations: vec![acp_light_client::Operation {
-            object: acp_light_client::Object {
+    let access = |actor: &str, permission: &str| vera_light_client::AccessRequest {
+        actor: vera_light_client::Actor(actor.parse().expect("actor DID")),
+        operations: vec![vera_light_client::Operation {
+            object: vera_light_client::Object {
                 resource: "transcript".into(),
                 id: "test-transcripts".into(),
             },
@@ -265,7 +265,7 @@ async fn vera_acp_light_client() {
 
     // Step 13. Tell a live, an archived and a never-registered object apart
     eprintln!("[vera-lc] Step 13: Reading object registrations...");
-    let transcript = |id: &str| acp_light_client::Object {
+    let transcript = |id: &str| vera_light_client::Object {
         resource: "transcript".into(),
         id: id.into(),
     };
@@ -281,7 +281,7 @@ async fn vera_acp_light_client() {
         .wait_for_height(archive.block_number, Duration::from_secs(30))
         .await
         .expect("light client should reach the archiving revision");
-    let owner = acp_light_client::Actor(account.did().parse().expect("account DID"));
+    let owner = vera_light_client::Actor(account.did().parse().expect("account DID"));
     for (id, expected) in [
         ("test-transcripts", ObjectRegistration::Live(owner)),
         ("archived-transcripts", ObjectRegistration::Archived),
