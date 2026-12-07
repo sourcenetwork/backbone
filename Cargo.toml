@@ -50,10 +50,10 @@ vera-light-client = "=0.2.0"
 vera-modules = "=0.2.0"
 vera-harness = { git = "https://github.com/sourcenetwork/vera.rs", rev = "966394b4ff600722df6c001427aa9af7d9d196c3" }
 # Orbis at the revision `backbone.toml` builds its binaries from.
-bulletin = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37", default-features = false }
-cli-tool = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37" }
-crypto = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37", default-features = false, features = ["bls12-381"] }
-proto = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37" }
+bulletin = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "e9539e26941c8c01dafa1702da4c31e4de6a74e7", default-features = false }
+cli-tool = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "e9539e26941c8c01dafa1702da4c31e4de6a74e7" }
+crypto = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "e9539e26941c8c01dafa1702da4c31e4de6a74e7", default-features = false, features = ["bls12-381"] }
+proto = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "e9539e26941c8c01dafa1702da4c31e4de6a74e7" }
 
 [patch."https://github.com/sourcenetwork/vera.rs"]
 vera-client = "=0.2.0"
