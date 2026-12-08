@@ -13,17 +13,17 @@ cargo_package = "cli"
 [components.orbis-node]
 prefix = "ORBIS"
 repo = "https://github.com/sourcenetwork/orbis-rs"
-ref = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37"
+ref = "db1c68f441712f2a142e61c1623d570f027e7312"
 cargo_package = "orbis-node"
 
 [components.cli-tool]
 prefix = "ORBIS_CLI"
 repo = "https://github.com/sourcenetwork/orbis-rs"
-ref = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37"
+ref = "db1c68f441712f2a142e61c1623d570f027e7312"
 cargo_package = "cli-tool"
 
 [components.verad]
 prefix = "VERAD"
 repo = "https://github.com/sourcenetwork/vera.rs"
-ref = "c1ccb6ebb9611f16b1f32a02dcf47061aea1eb27"
+ref = "966394b4ff600722df6c001427aa9af7d9d196c3"
 cargo_package = "verad"

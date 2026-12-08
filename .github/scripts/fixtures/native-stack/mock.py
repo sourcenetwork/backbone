@@ -19,6 +19,10 @@ if tool == "git":
             (repo / "Cargo.toml").write_text("[workspace]\n")
             (repo / "Cargo.lock").write_text("# fixture lockfile\n")
             if repo.name == "orbis":
+                (repo / "Cargo.lock").write_text(
+                    '[[package]]\nname = "vera-light-client"\nversion = "0.2.0"\n'
+                    'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                )
                 (repo / "docker").mkdir()
                 (repo / "docker/VERA_REF").write_text("1" * 40 + "\n")
                 manifest = repo / "bin/orbis-node/Cargo.toml"
@@ -69,8 +73,10 @@ if command == "metadata":
     assert "--no-deps" in args and "--frozen" in args
     assert args[-1].endswith("/repo/Cargo.toml"), args
     print(json.dumps({"packages": [{"name": "backbone", "dependencies": [
-        {"name": "vera-light-client", "rename": "acp-light-client",
-         "source": "git+https://github.com/sourcenetwork/vera.rs?rev=" + "5" * 40}
+        {"name": "vera-harness",
+         "source": "git+https://github.com/sourcenetwork/vera.rs?rev=" + "5" * 40},
+        {"name": "vera-light-client", "req": "=0.2.0",
+         "source": "registry+https://github.com/rust-lang/crates.io-index"}
     ]}]}))
     sys.exit(0)
 for variable in os.environ:

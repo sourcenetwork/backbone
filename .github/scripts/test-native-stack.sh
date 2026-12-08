@@ -78,12 +78,32 @@ if [[ $(cat "$WORK/orbis/docker/VERA_REF") != "$vera_ref" ]]; then
     echo "Orbis fixture selects a different Vera daemon" >&2
     exit 1
 fi
-vera_sdk_ref=$(cargo +1.99.1 metadata --frozen --no-deps --format-version 1 \
+# Vera's published crates come from crates.io and its unpublished crates from
+# the release commit: Orbis must resolve both the way this workspace does.
+check_registry_pin() {
+    local version=$1
+    [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected exact Vera crate version" >&2; return 1; }
+    if ! awk -v version="version = \"$version\"" '
+        /^\[\[package\]\]$/ { name = ""; next }
+        /^name = "vera-(client|crypto|domain|identity|light-client|modules|permission)"$/ { name = $0; next }
+        name != "" && /^version = / { if ($0 != version) mismatch=1; next }
+        name != "" && /^source = / { found=1; if (index($0, "source = \"registry+") != 1) mismatch=1; name = "" }
+        END { exit !found || mismatch }
+    ' "$WORK/orbis/Cargo.lock"; then
+        echo "Orbis fixture does not take Vera's published crates at $version" >&2
+        return 1
+    fi
+}
+backbone_dependencies=$(cargo +1.99.1 metadata --frozen --no-deps --format-version 1 \
     --manifest-path "$ROOT/Cargo.toml" | \
-    jq -er '.packages[] | select(.name == "backbone") | .dependencies[]
-        | select(.name == "vera-light-client") | .source
-        | capture("^git\\+https://github\\.com/sourcenetwork/vera\\.rs[?]rev=(?<rev>[0-9a-f]{40})$").rev')
+    jq -ec '[.packages[] | select(.name == "backbone") | .dependencies[]]')
+vera_sdk_ref=$(jq -er '.[] | select(.name == "vera-harness") | .source
+    | capture("^git\\+https://github\\.com/sourcenetwork/vera\\.rs[?]rev=(?<rev>[0-9a-f]{40})$").rev' \
+    <<< "$backbone_dependencies")
+vera_sdk_version=$(jq -er '.[] | select(.name == "vera-light-client") | .req
+    | capture("^=(?<version>[0-9]+[.][0-9]+[.][0-9]+)$").version' <<< "$backbone_dependencies")
 check_fixture_pin vera.rs "$vera_sdk_ref"
+check_registry_pin "$vera_sdk_version"
 check_fixture_pin defradb.rs "$defra_ref"
 
 export RUST_LOG=info,vera_node::tx_gossip=trace
@@ -93,7 +113,7 @@ export VERA_E2E_KEEP=1
 unset ORBIS_LOCAL_STORAGE_KDF_M_COST_KIB ORBIS_LOCAL_STORAGE_KDF_T_COST
 {
     echo "backbone=$(git -C "$ROOT" rev-parse HEAD)"
-    echo "vera=$vera_ref vera_sdk=$vera_sdk_ref orbis=$orbis_ref defra=$defra_ref"
+    echo "vera=$vera_ref vera_sdk=$vera_sdk_ref vera_crates=$vera_sdk_version orbis=$orbis_ref defra=$defra_ref"
     echo "profile=release curves=bls12-381,jubjub default_features=false"
     echo "kdf=production-defaults (262144 KiB, 3 iterations)"
     rustc +1.99.1 --version --verbose

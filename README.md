@@ -66,7 +66,8 @@ Everything needed to start, configure, and interact with DefraDB nodes:
 `VeraDeployment` starts a vera.rs validator cluster and names the trust
 material DefraDB and Orbis are configured with (deployment id, consensus key,
 genesis id); `VeraAccount` submits native requests to it. Clusters come from
-the `vera-harness` package of `sourcenetwork/vera.rs`, pinned in the workspace:
+the `vera-harness` package of `sourcenetwork/vera.rs`, which is not published
+and is pinned in the workspace at the release commit:
 
 - `TestClusterBuilder` — BFT-aware cluster setup with key generation
 - `KeySet` — deterministic ed25519 + BLS threshold scheme generation
@@ -85,8 +86,8 @@ Everything needed to orchestrate Orbis DKG rings:
 ### Light client
 
 The proof-validated ACP light client is Vera's `vera-light-client` crate,
-pinned in the workspace with the other vera.rs crates and imported as
-`acp_light_client`. Its unit and transport tests live in vera.rs;
+taken from crates.io with the other published vera.rs crates. Its unit and
+transport tests live in vera.rs;
 `tests/vera_light_client.rs` runs it against a native Vera cluster here.
 
 ## How Component Repos Use Backbone

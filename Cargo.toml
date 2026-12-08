@@ -40,17 +40,29 @@ commonware-codec = "=2026.10.0"
 commonware-consensus = "=2026.10.0"
 commonware-cryptography = "=2026.10.0"
 commonware-utils = "=2026.10.0"
-vera-client = { git = "https://github.com/sourcenetwork/vera.rs", rev = "c1ccb6ebb9611f16b1f32a02dcf47061aea1eb27" }
-vera-domain = { git = "https://github.com/sourcenetwork/vera.rs", rev = "c1ccb6ebb9611f16b1f32a02dcf47061aea1eb27" }
-vera-harness = { git = "https://github.com/sourcenetwork/vera.rs", rev = "c1ccb6ebb9611f16b1f32a02dcf47061aea1eb27" }
-vera-modules = { git = "https://github.com/sourcenetwork/vera.rs", rev = "c1ccb6ebb9611f16b1f32a02dcf47061aea1eb27" }
-vera-crypto = { git = "https://github.com/sourcenetwork/vera.rs", rev = "c1ccb6ebb9611f16b1f32a02dcf47061aea1eb27" }
-acp-light-client = { package = "vera-light-client", git = "https://github.com/sourcenetwork/vera.rs", rev = "c1ccb6ebb9611f16b1f32a02dcf47061aea1eb27" }
+# Vera's published crates come from crates.io. The cluster harness is not
+# published: it is taken from the v0.2.0 release commit, and the patch below
+# builds it on the same published crates instead of a second copy from git.
+vera-client = "=0.2.0"
+vera-crypto = "=0.2.0"
+vera-domain = "=0.2.0"
+vera-light-client = "=0.2.0"
+vera-modules = "=0.2.0"
+vera-harness = { git = "https://github.com/sourcenetwork/vera.rs", rev = "966394b4ff600722df6c001427aa9af7d9d196c3" }
 # Orbis at the revision `backbone.toml` builds its binaries from.
-bulletin = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37", default-features = false }
-cli-tool = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37" }
-crypto = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37", default-features = false, features = ["bls12-381"] }
-proto = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "79fe89958cbadce4790d5dc90c4b4bd5ba9c6d37" }
+bulletin = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "db1c68f441712f2a142e61c1623d570f027e7312", default-features = false }
+cli-tool = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "db1c68f441712f2a142e61c1623d570f027e7312" }
+crypto = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "db1c68f441712f2a142e61c1623d570f027e7312", default-features = false, features = ["bls12-381"] }
+proto = { git = "https://github.com/sourcenetwork/orbis-rs", rev = "db1c68f441712f2a142e61c1623d570f027e7312" }
+
+[patch."https://github.com/sourcenetwork/vera.rs"]
+vera-client = "=0.2.0"
+vera-crypto = "=0.2.0"
+vera-domain = "=0.2.0"
+vera-identity = "=0.2.0"
+vera-light-client = "=0.2.0"
+vera-modules = "=0.2.0"
+vera-permission = "=0.2.0"
 
 # ── Full-stack integration tests ──────────────────────────────────────────────
 
@@ -65,7 +77,7 @@ path = "tests/vera_light_client.rs"
 [dev-dependencies]
 orbis-harness = { path = "crates/orbis-harness" }
 defra-harness = { path = "crates/defra-harness" }
-acp-light-client.workspace = true
+vera-light-client.workspace = true
 vera-support = { path = "crates/vera-support" }
 vera-harness.workspace = true
 cli-tool.workspace = true
